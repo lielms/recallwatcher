@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ItemStatus {
+  MONITORING
+  CONSUMED
+}
+
+model User {
+  id           String        @id @default(cuid())
+  email        String        @unique
+  createdAt    DateTime      @default(now())
+  groceryItems GroceryItem[]
+}
+
+model GroceryItem {
+  id             String     @id @default(cuid())
+  userId         String
+  user           User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name           String
+  brand          String?
+  store          String
+  purchaseDate   DateTime
+  upc            String?
+  lotCode        String?
+  expirationDate DateTime?
+  quantity       Int        @default(1)
+  status         ItemStatus @default(MONITORING)
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  @@index([userId])
+}
