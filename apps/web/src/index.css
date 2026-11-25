@@ -1,0 +1,15 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f9; color: #1c1e21; }
+main { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+section { background: #fff; border-radius: 8px; padding: 16px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.field { display: flex; flex-direction: column; margin-bottom: 12px; }
+.field label { font-weight: 600; margin-bottom: 4px; }
+input { padding: 8px; border: 1px solid #b8bcc2; border-radius: 4px; font: inherit; }
+input[aria-invalid="true"] { border-color: #c0392b; }
+button { padding: 8px 14px; border: 0; border-radius: 4px; background: #2563eb; color: #fff; font: inherit; cursor: pointer; }
+button:disabled { opacity: .6; cursor: default; }
+ul { list-style: none; padding: 0; margin: 0; }
+li { border-top: 1px solid #e5e7eb; padding: 12px 0; display: grid; gap: 4px; }
+li button { justify-self: start; background: #6b7280; }
+.meta { color: #5f6368; font-size: .9rem; }
+.error { color: #c0392b; margin: 4px 0; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }

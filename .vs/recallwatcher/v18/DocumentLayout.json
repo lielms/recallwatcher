@@ -1,0 +1,279 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\.gitignore||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:.gitignore||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\e2e\\tests\\inventory.spec.ts||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:e2e\\tests\\inventory.spec.ts||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\web\\src\\index.css||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:apps\\web\\src\\index.css||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\web\\src\\App.tsx||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:apps\\web\\src\\App.tsx||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\e2e\\playwright.config.ts||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:e2e\\playwright.config.ts||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\api\\vitest.config.ts||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:apps\\api\\vitest.config.ts||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\e2e\\package.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:e2e\\package.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\package.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:package.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\web\\vite.config.ts||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:apps\\web\\vite.config.ts||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\web\\src\\api.ts||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:apps\\web\\src\\api.ts||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\api\\src\\App.tsx||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:apps\\api\\src\\App.tsx||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\api\\package.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:apps\\api\\package.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\api\\src\\index.css||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:apps\\api\\src\\index.css||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\api\\src\\api.ts||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:apps\\api\\src\\api.ts||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\api\\src\\app.ts||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:apps\\api\\src\\app.ts||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{c6f34f0d-7ae5-4f3a-be61-fe0c21ae9eb8}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "index.css",
+              "DocumentMoniker": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\web\\src\\index.css",
+              "RelativeDocumentMoniker": "apps\\web\\src\\index.css",
+              "ToolTip": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\web\\src\\index.css",
+              "RelativeToolTip": "apps\\web\\src\\index.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-11-25T22:44:42.048Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "App.tsx",
+              "DocumentMoniker": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\web\\src\\App.tsx",
+              "RelativeDocumentMoniker": "apps\\web\\src\\App.tsx",
+              "ToolTip": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\web\\src\\App.tsx",
+              "RelativeToolTip": "apps\\web\\src\\App.tsx",
+              "ViewState": "AgIAAF4AAAAAAAAAAAApwHgAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-11-25T22:41:12.837Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "inventory.spec.ts",
+              "DocumentMoniker": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\e2e\\tests\\inventory.spec.ts",
+              "RelativeDocumentMoniker": "e2e\\tests\\inventory.spec.ts",
+              "ToolTip": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\e2e\\tests\\inventory.spec.ts",
+              "RelativeToolTip": "e2e\\tests\\inventory.spec.ts",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-11-25T22:20:12.948Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "playwright.config.ts",
+              "DocumentMoniker": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\e2e\\playwright.config.ts",
+              "RelativeDocumentMoniker": "e2e\\playwright.config.ts",
+              "ToolTip": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\e2e\\playwright.config.ts",
+              "RelativeToolTip": "e2e\\playwright.config.ts",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAB0AAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-11-25T22:19:52.783Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": ".gitignore",
+              "DocumentMoniker": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\.gitignore",
+              "RelativeDocumentMoniker": ".gitignore",
+              "ToolTip": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\.gitignore",
+              "RelativeToolTip": ".gitignore",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-11-25T22:19:24.845Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "package.json",
+              "DocumentMoniker": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\e2e\\package.json",
+              "RelativeDocumentMoniker": "e2e\\package.json",
+              "ToolTip": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\e2e\\package.json",
+              "RelativeToolTip": "e2e\\package.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-11-25T22:19:09.408Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "vite.config.ts",
+              "DocumentMoniker": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\web\\vite.config.ts",
+              "RelativeDocumentMoniker": "apps\\web\\vite.config.ts",
+              "ToolTip": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\web\\vite.config.ts",
+              "RelativeToolTip": "apps\\web\\vite.config.ts",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-11-25T21:56:59.911Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "api.ts",
+              "DocumentMoniker": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\web\\src\\api.ts",
+              "RelativeDocumentMoniker": "apps\\web\\src\\api.ts",
+              "ToolTip": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\web\\src\\api.ts",
+              "RelativeToolTip": "apps\\web\\src\\api.ts",
+              "ViewState": "AgIAABwAAAAAAAAAAAAAAC0AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-11-25T21:56:10.403Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "vitest.config.ts",
+              "DocumentMoniker": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\api\\vitest.config.ts",
+              "RelativeDocumentMoniker": "apps\\api\\vitest.config.ts",
+              "ToolTip": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\api\\vitest.config.ts",
+              "RelativeToolTip": "apps\\api\\vitest.config.ts",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-11-25T21:55:27.473Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "package.json",
+              "DocumentMoniker": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\api\\package.json",
+              "RelativeDocumentMoniker": "apps\\api\\package.json",
+              "ToolTip": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\api\\package.json",
+              "RelativeToolTip": "apps\\api\\package.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-11-25T21:45:55.732Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "package.json",
+              "DocumentMoniker": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\package.json",
+              "RelativeDocumentMoniker": "package.json",
+              "ToolTip": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\package.json",
+              "RelativeToolTip": "package.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-11-25T21:45:35.279Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "index.css",
+              "DocumentMoniker": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\api\\src\\index.css",
+              "RelativeDocumentMoniker": "apps\\api\\src\\index.css",
+              "ToolTip": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\api\\src\\index.css",
+              "RelativeToolTip": "apps\\api\\src\\index.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-11-25T21:38:08.931Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "App.tsx",
+              "DocumentMoniker": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\api\\src\\App.tsx",
+              "RelativeDocumentMoniker": "apps\\api\\src\\App.tsx",
+              "ToolTip": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\api\\src\\App.tsx",
+              "RelativeToolTip": "apps\\api\\src\\App.tsx",
+              "ViewState": "AgIAAFYAAAAAAAAAAAAtwGQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-11-25T21:37:40.033Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "api.ts",
+              "DocumentMoniker": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\api\\src\\api.ts",
+              "RelativeDocumentMoniker": "apps\\api\\src\\api.ts",
+              "ToolTip": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\api\\src\\api.ts",
+              "RelativeToolTip": "apps\\api\\src\\api.ts",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAADoAAABlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-11-25T21:36:13.389Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "app.ts",
+              "DocumentMoniker": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\api\\src\\app.ts",
+              "RelativeDocumentMoniker": "apps\\api\\src\\app.ts",
+              "ToolTip": "E:\\Desktop\\learning\\projects\\RecallWatcher\\recallwatcher\\apps\\api\\src\\app.ts",
+              "RelativeToolTip": "apps\\api\\src\\app.ts",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-11-25T21:35:39.396Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

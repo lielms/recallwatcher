@@ -1,0 +1,8 @@
+Set-Content -Path .gitignore -Encoding ascii -Value @(
+  "node_modules/",
+  ".env",
+  "dist/",
+  ".vs/",
+  "test-results/",
+  "playwright-report/"
+)
