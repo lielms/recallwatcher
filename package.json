@@ -1,0 +1,9 @@
+{
+  "name": "recallwatcher",
+  "private": true,
+  "workspaces": ["apps/*"]
+}
+.gitignore
+node_modules
+.env
+dist

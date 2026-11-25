@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: recallwatcher
+      POSTGRES_PASSWORD: recallwatcher
+      POSTGRES_DB: recallwatcher
+    ports:
+      - "5433:5432"   # 5433 so it won't clash with any Postgres already on your machine
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:

@@ -4,8 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+    "dev": "tsx watch --env-file=.env src/server.ts",
+	"test": "vitest run",
+	"test:watch": "vitest"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
