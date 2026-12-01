@@ -197,4 +197,25 @@ describe("none: no alert", () => {
     const r = matchItemToRecall(item({ brand: null }), recall());
     expect(r.tier).toBe("none");
   });
+  describe("evidence conflicts and reasons", () => {
+    it("a date match confirms even if the item's lot isn't in the listed lots", () => {
+      const r = matchItemToRecall(
+        item({ lotCode: "ZZ999", expirationDate: "2026-12-01" }),
+        recall({ lotCodes: ["L23456A"], bestByDates: ["2026-12-01"] }),
+      );
+      expect(r.tier).toBe("confirmed");
+      expect(codes(r)).toContain("DATE_MATCH");
+    });
+
+    it("every reason carries a non-empty detail for the UI", () => {
+      const r = matchItemToRecall(
+        item({ lotCode: "L23456A" }),
+        recall({ lotCodes: ["L23456A"] }),
+      );
+      expect(r.reasons.length).toBeGreaterThan(0);
+      for (const reason of r.reasons) {
+        expect(reason.detail.trim().length).toBeGreaterThan(0);
+      }
+    });
+  });
 });
