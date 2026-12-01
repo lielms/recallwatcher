@@ -1,3 +1,4 @@
+import { cleanText } from "./normalize";
 const STOPWORDS = new Set([
   "a", "an", "and", "the", "of", "with", "in", "for", "to", "by", "from", "or",
 ]);
@@ -24,13 +25,7 @@ function singularize(token: string): string {
 }
 
 export function tokenize(text: string): string[] {
-  const cleaned = text
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "") // strip accents
-    .replace(/['’]/g, "") // "Annie's" -> "annies", not "annie" + "s"
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
+  const cleaned = cleanText(text);
 
   const seen = new Set<string>();
   const result: string[] = [];
