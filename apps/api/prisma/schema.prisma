@@ -37,3 +37,30 @@ model GroceryItem {
 
   @@index([userId])
 }
+
+enum RecallSource {
+  FDA
+  FSIS
+}
+
+model NormalizedRecall {
+  id                 String       @id @default(cuid())
+  source             RecallSource
+  sourceRecallId     String
+  announcedAt        DateTime
+  brandNames         String[]
+  productDescription String
+  productTokens      String[]
+  upcs               String[]
+  lotCodes           String[]
+  bestByDates        DateTime[]   @db.Date
+  reason             String
+  classification     String?
+  sourceUrl          String?
+  rawPayload         Json
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+
+  @@unique([source, sourceRecallId])
+  @@index([announcedAt])
+}
