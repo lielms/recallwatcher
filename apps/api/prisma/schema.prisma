@@ -17,6 +17,7 @@ model User {
   email        String        @unique
   createdAt    DateTime      @default(now())
   groceryItems GroceryItem[]
+  alerts Alert[]
 }
 
 model GroceryItem {
@@ -34,6 +35,7 @@ model GroceryItem {
   status         ItemStatus @default(MONITORING)
   createdAt      DateTime   @default(now())
   updatedAt      DateTime   @updatedAt
+  alerts Alert[]
 
   @@index([userId])
 }
@@ -41,6 +43,31 @@ model GroceryItem {
 enum RecallSource {
   FDA
   FSIS
+}
+
+enum AlertTier {
+  CONFIRMED
+  POSSIBLE
+  SAME_PRODUCT_LOT_UNLISTED
+}
+
+model Alert {
+  id            String           @id @default(cuid())
+  userId        String
+  groceryItemId String
+  recallId      String
+  tier          AlertTier
+  reasons       Json
+  readAt        DateTime?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  groceryItem GroceryItem      @relation(fields: [groceryItemId], references: [id], onDelete: Cascade)
+  recall      NormalizedRecall @relation(fields: [recallId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, groceryItemId, recallId])
+  @@index([userId, createdAt])
 }
 
 model NormalizedRecall {
@@ -60,6 +87,7 @@ model NormalizedRecall {
   rawPayload         Json
   createdAt          DateTime     @default(now())
   updatedAt          DateTime     @updatedAt
+  alerts Alert[]
 
   @@unique([source, sourceRecallId])
   @@index([announcedAt])
