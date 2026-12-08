@@ -2,6 +2,7 @@ import Fastify, { FastifyReply, FastifyRequest } from 'fastify';
 import type { ZodError } from 'zod';
 import { prisma } from './db';
 import { createGrocerySchema, listQuerySchema, updateGrocerySchema } from './schemas';
+import { registerAlertRoutes } from "./alerts/routes";
 
 declare module 'fastify' {
   interface FastifyRequest {
@@ -28,7 +29,8 @@ async function authenticate(req: FastifyRequest, reply: FastifyReply) {
 }
 
 export function buildApp() {
-  const app = Fastify();
+  const app = Fastify({ logger: false });
+  registerAlertRoutes(app, prisma, (req: FastifyRequest) => req.userId);
   app.decorateRequest('userId', '');
 
   app.get('/health', async () => ({ ok: true }));

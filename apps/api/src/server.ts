@@ -1,7 +1,11 @@
 import { buildApp } from './app';
 
 const app = buildApp();
-app.listen({ port: Number(process.env.PORT ?? 3001), host: '0.0.0.0' }).catch((err) => {
+const port = Number(process.env.PORT ?? 3000);
+
+app.listen({ port, host: '0.0.0.0' }).then(() => {
+  console.log(`API listening on port ${port}`);
+}).catch((err) => {
   console.error(err);
   process.exit(1);
 });
