@@ -19,7 +19,7 @@ export function registerAlertRoutes(
   getUserId: GetUserId,
 ) {
   // Re-runs matching for the caller's monitored items.
-  app.post("/api/alerts/refresh", async (request, reply) => {
+  app.post("/alerts/refresh", async (request, reply) => {
     const userId = await getUserId(request);
     if (!userId) {
       reply.code(401);
@@ -30,7 +30,7 @@ export function registerAlertRoutes(
 
   // Lists the caller's alerts. The AlertTier enum is declared strongest-first,
   // so ordering by tier ascending puts CONFIRMED before POSSIBLE.
-  app.get("/api/alerts", async (request, reply) => {
+  app.get("/alerts", async (request, reply) => {
     const userId = await getUserId(request);
     if (!userId) {
       reply.code(401);

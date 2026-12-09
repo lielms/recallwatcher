@@ -30,7 +30,6 @@ async function authenticate(req: FastifyRequest, reply: FastifyReply) {
 
 export function buildApp() {
   const app = Fastify({ logger: false });
-  registerAlertRoutes(app, prisma, (req: FastifyRequest) => req.userId);
   app.decorateRequest('userId', '');
 
   app.get('/health', async () => ({ ok: true }));
@@ -85,6 +84,8 @@ export function buildApp() {
       if (count === 0) return reply.code(404).send({ error: 'Not found' });
       return reply.code(204).send();
     });
+    // Alert routes live in this scope so they get the same authenticate hook as groceries.
+    registerAlertRoutes(scope, prisma, (req: FastifyRequest) => req.userId);
   });
 
   return app;
