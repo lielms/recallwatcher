@@ -64,3 +64,12 @@ test('deleting an item removes it, even after reload', async ({ page }) => {
   await page.reload();
   await expect(page.getByText('No groceries yet')).toBeVisible();
 });
+
+// Lot code and best-by date are saved and shown in the list.
+test('saves a lot code and best-by date', async ({ page }) => {
+  await addItem(page, { name: 'Frozen Peas', store: 'Costco', lotCode: 'L-100', bestBy: '2026-12-01' });
+
+  const row = groceries(page).getByRole('listitem').filter({ hasText: 'Frozen Peas' });
+  await expect(row).toContainText('Lot L-100');
+  await expect(row).toContainText('Best by 2026-12-01');
+});

@@ -18,6 +18,8 @@ export type NewGrocery = {
   purchaseDate: string;
   upc: string;
   quantity: number;
+  lotCode?: string;
+  expirationDate?: string;
 };
 
 type ApiIssue = { path: string; message: string };
@@ -91,7 +93,15 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 export const listGroceries = (q: string) =>
   request<GroceryItem[]>(`/groceries${q ? `?q=${encodeURIComponent(q)}` : ''}`);
 
-export const createGrocery = (body: NewGrocery) =>
-  request<GroceryItem>('/groceries', { method: 'POST', body: JSON.stringify(body) });
+// Creates an item. Empty optional fields are left out so the API sees "not provided", not "".
+export const createGrocery = (body: NewGrocery) => {
+  const { lotCode, expirationDate, ...rest } = body;
+  const payload = {
+    ...rest,
+    ...(lotCode ? { lotCode } : {}),
+    ...(expirationDate ? { expirationDate } : {}),
+  };
+  return request<GroceryItem>('/groceries', { method: 'POST', body: JSON.stringify(payload) });
+};
 
 export const deleteGrocery = (id: string) => request<void>(`/groceries/${id}`, { method: 'DELETE' });

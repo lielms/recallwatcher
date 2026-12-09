@@ -58,6 +58,36 @@ test('a UPC match is confirmed', async ({ page }) => {
   await expect(card.getByRole('list', { name: 'Why this matched' })).toContainText(`UPC ${upc} is listed in this recall.`);
 });
 
+// A lot typed in the form (with a hyphen) matches the recall's lot after normalization.
+test('a lot code entered in the form confirms the match', async ({ page }) => {
+  const brand = uniqueBrand();
+  await openAsNewUser(page);
+  await addItem(page, { name: 'Creamy Peanut Butter 16 oz', brand, store: 'Test Mart', lotCode: 'L-100' });
+  await seedRecall({ brand, lotCodes: ['L100'] });
+
+  await goToAlerts(page);
+  await checkForRecalls(page);
+
+  const card = alertCard(page, brand);
+  await expect(card.getByText('Confirmed match')).toBeVisible();
+  await expect(card.getByRole('list', { name: 'Why this matched' })).toContainText('Lot L-100 is listed in this recall.');
+});
+
+// A best-by date entered in the form confirms the match when the recall lists that date.
+test('a best-by date entered in the form confirms the match', async ({ page }) => {
+  const brand = uniqueBrand();
+  await openAsNewUser(page);
+  await addItem(page, { name: 'Creamy Peanut Butter 16 oz', brand, store: 'Test Mart', bestBy: '2026-12-01' });
+  await seedRecall({ brand, bestByDates: ['2026-12-01'] });
+
+  await goToAlerts(page);
+  await checkForRecalls(page);
+
+  const card = alertCard(page, brand);
+  await expect(card.getByText('Confirmed match')).toBeVisible();
+  await expect(card.getByRole('list', { name: 'Why this matched' })).toContainText('Date 2026-12-01 is listed in this recall.');
+});
+
 // A known lot that the recall doesn't list is still shown, at the lower tier (item seeded: the form has no lot field yet).
 test('a lot that is not listed shows the lower tier', async ({ page }) => {
   const brand = uniqueBrand();

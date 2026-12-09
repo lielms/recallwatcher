@@ -2,7 +2,7 @@ import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
 import { ApiError, createGrocery, deleteGrocery, listGroceries, type GroceryItem } from './api';
 
 const today = () => new Date().toISOString().slice(0, 10);
-const emptyForm = () => ({ name: '', brand: '', store: '', purchaseDate: today(), upc: '', quantity: '1' });
+const emptyForm = () => ({ name: '', brand: '', store: '', purchaseDate: today(), upc: '', quantity: '1', lotCode: '', expirationDate: '' });
 type FormState = ReturnType<typeof emptyForm>;
 
 type FieldProps = {
@@ -111,6 +111,8 @@ export default function InventoryPage() {
             <Field label="Store" name="store" value={form.store} onChange={setField('store')} error={fieldErrors.store} />
             <Field label="Purchase date" name="purchaseDate" type="date" value={form.purchaseDate} onChange={setField('purchaseDate')} error={fieldErrors.purchaseDate} />
             <Field label="UPC" name="upc" value={form.upc} onChange={setField('upc')} error={fieldErrors.upc} />
+            <Field label="Lot code" name="lotCode" value={form.lotCode} onChange={setField('lotCode')} error={fieldErrors.lotCode} />
+            <Field label="Best-by date" name="expirationDate" type="date" value={form.expirationDate} onChange={setField('expirationDate')} error={fieldErrors.expirationDate} />
             <Field label="Quantity" name="quantity" type="number" value={form.quantity} onChange={setField('quantity')} error={fieldErrors.quantity} />
             {submitError && <p role="alert" className="error">{submitError}</p>}
             <button type="submit" disabled={saving}>{saving ? 'Saving…' : 'Add item'}</button>
@@ -141,6 +143,13 @@ export default function InventoryPage() {
               <div className="meta">
                 {item.store} · bought {item.purchaseDate.slice(0, 10)} · qty {item.quantity}
               </div>
+                {(item.lotCode || item.expirationDate) && (
+                  <div className="meta">
+                    {item.lotCode && <span>Lot {item.lotCode}</span>}
+                    {item.lotCode && item.expirationDate && ' | '}
+                    {item.expirationDate && <span>Best by {item.expirationDate.slice(0, 10)}</span>}
+                </div>
+              )}
               <button type="button" onClick={() => handleDelete(item)} aria-label={`Delete ${item.name}`}>
                 Delete
               </button>

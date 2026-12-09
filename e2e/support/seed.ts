@@ -14,7 +14,7 @@ export const uniqueBrand = () => `Brand${randomUUID().slice(0, 8)}`;
 export const uniqueUpc = () => `9${String(Math.floor(Math.random() * 1e11)).padStart(11, '0')}`;
 
 // Inserts a peanut-butter recall for the given brand (optionally with UPCs and lot codes).
-export function seedRecall(o: { brand: string; upcs?: string[]; lotCodes?: string[] }) {
+export function seedRecall(o: { brand: string; upcs?: string[]; lotCodes?: string[]; bestByDates?: string[] }) {
   return db.normalizedRecall.create({
     data: {
       source: 'FDA',
@@ -25,7 +25,7 @@ export function seedRecall(o: { brand: string; upcs?: string[]; lotCodes?: strin
       productTokens: [o.brand.toLowerCase(), 'creamy', 'peanut', 'butter'],
       upcs: o.upcs ?? [],
       lotCodes: o.lotCodes ?? [],
-      bestByDates: [],
+      bestByDates: (o.bestByDates ?? []).map((d) => new Date(d)),
       reason: 'Possible Salmonella contamination',
       classification: 'Class I',
       sourceUrl: SEED_RECALL_URL,
