@@ -13,3 +13,11 @@ li button { justify-self: start; background: #6b7280; }
 .meta { color: #5f6368; font-size: .9rem; }
 .error { color: #c0392b; margin: 4px 0; }
 fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+
+/* Navigation and alert tier badges */
+nav a { margin-right: 1rem; }
+nav a[aria-current='page'] { font-weight: 600; text-decoration: underline; }
+.badge { display: inline-block; padding: 0.1rem 0.6rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+.badge-CONFIRMED { background: #fde2e2; color: #8a1c1c; }
+.badge-POSSIBLE { background: #fff3cd; color: #7a5b00; }
+.badge-SAME_PRODUCT_LOT_UNLISTED { background: #e2e8f0; color: #334155; }

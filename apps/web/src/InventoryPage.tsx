@@ -32,7 +32,7 @@ function Field({ label, name, value, onChange, error, type = 'text' }: FieldProp
   );
 }
 
-export default function App() {
+export default function InventoryPage() {
   const [items, setItems] = useState<GroceryItem[]>([]);
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
@@ -100,9 +100,7 @@ export default function App() {
   }
 
   return (
-    <main>
-      <h1>RecallWatcher</h1>
-
+    <>
       <section aria-labelledby="add-heading">
         <h2 id="add-heading">Add a purchase</h2>
         {/* noValidate: let the API's validation messages show, so the UI and API rules can't drift apart */}
@@ -150,6 +148,6 @@ export default function App() {
           ))}
         </ul>
       </section>
-    </main>
+    </>
   );
 }

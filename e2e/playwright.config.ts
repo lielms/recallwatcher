@@ -3,6 +3,7 @@ import { TEST_DATABASE_URL } from '../apps/api/test/test-env';
 
 export default defineConfig({
   testDir: './tests',
+  globalSetup: './support/global-setup.ts',
   fullyParallel: true,
   retries: process.env.CI ? 2 : 0,
   reporter: [['list'], ['html', { open: 'never' }]],

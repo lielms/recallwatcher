@@ -32,6 +32,43 @@ export class ApiError extends Error {
   }
 }
 
+export type AlertTier = 'CONFIRMED' | 'POSSIBLE' | 'SAME_PRODUCT_LOT_UNLISTED';
+
+// One human-readable explanation produced by the matcher.
+export type AlertReason = { code: string; detail: string };
+
+export type RecallAlert = {
+  id: string;
+  tier: AlertTier;
+  reasons: AlertReason[];
+  createdAt: string;
+  readAt: string | null;
+  item: {
+    id: string;
+    name: string;
+    brand: string | null;
+    lotCode: string | null;
+    expirationDate: string | null;
+  };
+  recall: {
+    id: string;
+    source: 'FDA' | 'FSIS';
+    productDescription: string;
+    reason: string;
+    classification: string | null;
+    sourceUrl: string | null;
+    announcedAt: string;
+  };
+};
+
+export type RefreshSummary = { created: number; updated: number; unchanged: number; removed: number };
+
+// The caller's alerts, strongest tier first.
+export const listAlerts = () => request<{ alerts: RecallAlert[] }>('/alerts').then((r) => r.alerts);
+
+// Re-runs matching on the server for the caller's monitored items.
+export const refreshAlerts = () => request<RefreshSummary>('/alerts/refresh', { method: 'POST' });
+
 // TEMPORARY stand-in for login. Visiting /?as=someone@example.com acts as that user,
 // which lets each Playwright test use its own isolated data.
 const userEmail = new URLSearchParams(window.location.search).get('as') ?? 'demo@example.com';
