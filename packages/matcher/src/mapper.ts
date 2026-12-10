@@ -7,8 +7,10 @@ export interface NormalizedRecallRow {
   upcs: string[];
   lotCodes: string[];
   bestByDates: Date[];
+  announcedAt: Date;
 }
 
+// Maps a row to matcher input: copies lists, converts dates to ISO strings, drops invalid dates.
 export function toMatcherRecall(row: NormalizedRecallRow): MatcherRecall {
   return {
     brandNames: [...row.brandNames],
@@ -18,5 +20,8 @@ export function toMatcherRecall(row: NormalizedRecallRow): MatcherRecall {
     bestByDates: row.bestByDates
       .filter((d) => !Number.isNaN(d.getTime()))
       .map((d) => d.toISOString().slice(0, 10)),
+    announcedAt: Number.isNaN(row.announcedAt.getTime())
+      ? null
+      : row.announcedAt.toISOString(),
   };
 }

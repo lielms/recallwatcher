@@ -11,14 +11,61 @@ import type {
 export const MIN_SHARED_TOKENS = 2;
 export const MIN_TOKEN_COVERAGE = 0.6;
 
+/** Bought this many days (or more) after the announcement: lowered / hidden. */
+export const LOWER_AFTER_DAYS = 20;
+export const HIDE_AFTER_DAYS = 30;
+
 function compact<T>(values: (T | null)[]): T[] {
   return values.filter((v): v is T => v !== null);
 }
 
-export function matchItemToRecall(
-  item: MatcherItem,
-  recall: MatcherRecall,
-): MatchResult {
+// Whole days from announcement to purchase (negative = bought before); null if either is unknown.
+function daysBoughtAfter(
+  purchaseDate: string | null | undefined,
+  announcedAt: string | null | undefined,
+): number | null {
+  if (!purchaseDate || !announcedAt) return null;
+  const bought = Date.parse(purchaseDate.slice(0, 10));
+  const announced = Date.parse(announcedAt.slice(0, 10));
+  if (Number.isNaN(bought) || Number.isNaN(announced)) return null;
+  return Math.round((bought - announced) / 86_400_000);
+}
+
+// Applies the purchase-timing rule to a classified match. Confirmed matches are only annotated.
+function applyTiming(result: MatchResult, daysAfter: number | null): MatchResult {
+  if (result.tier === "none" || daysAfter === null || daysAfter < LOWER_AFTER_DAYS) {
+    return result;
+  }
+
+  if (result.tier === "confirmed") {
+    return {
+      ...result,
+      reasons: [
+        ...result.reasons,
+        {
+          code: "PURCHASED_AFTER_RECALL",
+          detail: `You bought this ${daysAfter} days after this recall was announced, but your item matches an identifier in the recall, so check the package.`,
+        },
+      ],
+    };
+  }
+
+  if (daysAfter >= HIDE_AFTER_DAYS) return { tier: "none", reasons: [] };
+
+  return {
+    tier: "unlikely",
+    reasons: [
+      ...result.reasons,
+      {
+        code: "PURCHASED_AFTER_RECALL",
+        detail: `You bought this ${daysAfter} days after this recall was announced. Recalled stock is normally removed from shelves by then, so this is unlikely to be affected, but check the package if you're unsure.`,
+      },
+    ],
+  };
+}
+
+// Matches by UPC, brand, product overlap and lot/date, ignoring purchase timing.
+function classify(item: MatcherItem, recall: MatcherRecall): MatchResult {
   const none = (): MatchResult => ({ tier: "none", reasons: [] });
 
   // 1. A UPC match confirms on its own.
@@ -94,4 +141,15 @@ export function matchItemToRecall(
         : "This recall doesn't list lot codes, so it can't be ruled out.",
   });
   return { tier: "possible", reasons };
+}
+
+/** Matches one grocery item against one recall, then applies the purchase-timing rule. */
+export function matchItemToRecall(
+  item: MatcherItem,
+  recall: MatcherRecall,
+): MatchResult {
+  return applyTiming(
+    classify(item, recall),
+    daysBoughtAfter(item.purchaseDate, recall.announcedAt),
+  );
 }

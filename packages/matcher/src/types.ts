@@ -2,7 +2,8 @@ export type MatchTier =
   | "confirmed"
   | "possible"
   | "same_product_lot_unlisted"
-  | "none";
+  | "none"
+  | "unlikely";
 
 export type ReasonCode =
   | "UPC_MATCH"
@@ -11,7 +12,8 @@ export type ReasonCode =
   | "LOT_MATCH"
   | "DATE_MATCH"
   | "LOT_UNKNOWN"
-  | "LOT_NOT_LISTED";
+  | "LOT_NOT_LISTED"
+  | "PURCHASED_AFTER_RECALL";
 
 export interface MatchReason {
   code: ReasonCode;
@@ -28,7 +30,8 @@ export interface MatcherItem {
   brand: string | null;
   upc: string | null;
   lotCode: string | null;
-  expirationDate: string | null; // ISO yyyy-mm-dd
+  expirationDate: string | null // ISO yyyy-mm-dd
+  purchaseDate?: string | null; // ISO yyyy-mm-dd; missing means unknown
 }
 
 export interface MatcherRecall {
@@ -37,4 +40,5 @@ export interface MatcherRecall {
   upcs: string[];
   lotCodes: string[];
   bestByDates: string[]; // ISO yyyy-mm-dd
+  announcedAt?: string | null; // ISO date or timestamp; missing means unknown
 }
