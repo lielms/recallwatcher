@@ -34,7 +34,7 @@ export class ApiError extends Error {
   }
 }
 
-export type AlertTier = 'CONFIRMED' | 'POSSIBLE' | 'SAME_PRODUCT_LOT_UNLISTED';
+export type AlertTier = 'CONFIRMED' | 'POSSIBLE' | 'SAME_PRODUCT_LOT_UNLISTED' | 'UNLIKELY';
 
 // One human-readable explanation produced by the matcher.
 export type AlertReason = { code: string; detail: string };
@@ -60,6 +60,9 @@ export type RecallAlert = {
     classification: string | null;
     sourceUrl: string | null;
     announcedAt: string;
+    upcs: string[];
+    lotCodes: string[];
+    bestByDates: string[];
   };
 };
 

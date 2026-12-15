@@ -87,6 +87,7 @@ describe("GET /alerts", () => {
       "CONFIRMED",
       "POSSIBLE",
     ]);
+    
   });
 
   // One user's alerts must never show up for another user.
@@ -109,6 +110,44 @@ describe("GET /alerts", () => {
 
     expect(res.statusCode).toBe(200);
     expect(res.json()).toEqual({ alerts: [] });
+  });
+
+  // The recall's identifiers come back so the UI can tell the user what to look for on the package.
+  it("includes the recall's UPCs, lot codes and best-by dates", async () => {
+    const brand = uniqueBrand();
+    const user = await createUser();
+    await createItem(user.id, brand);
+    await createRecall(brand, {
+      upcs: ["051500255162"],
+      lotCodes: ["L100", "L200"],
+      bestByDates: [new Date("2026-12-01")],
+    });
+    await refresh(user.email);
+
+    const { alerts } = (await list(user.email)).json();
+
+    expect(alerts[0].recall.upcs).toEqual(["051500255162"]);
+    expect(alerts[0].recall.lotCodes).toEqual(["L100", "L200"]);
+    expect(alerts[0].recall.bestByDates[0]).toContain("2026-12-01");
+  });
+
+  // The lowest tier sorts last (relies on UNLIKELY being declared after the other tiers in the enum).
+  it("orders unlikely alerts after possible ones", async () => {
+    const user = await createUser();
+    const brandLate = uniqueBrand();
+    const brandPossible = uniqueBrand();
+    await createItem(user.id, brandLate, { purchaseDate: new Date("2026-12-15") }); // created first
+    await createItem(user.id, brandPossible);
+    await createRecall(brandLate);
+    await createRecall(brandPossible);
+    await refresh(user.email);
+
+    const res = await list(user.email);
+
+    expect(res.json().alerts.map((a: { tier: string }) => a.tier)).toEqual([
+      "POSSIBLE",
+      "UNLIKELY",
+    ]);
   });
 });
 

@@ -5,10 +5,56 @@ import { listAlerts, refreshAlerts, type AlertTier, type RecallAlert } from './a
 const TIER_LABEL: Record<AlertTier, string> = {
   CONFIRMED: 'Confirmed match',
   POSSIBLE: 'Possible match',
+  UNLIKELY: 'Unlikely (bought after the recall)',
   SAME_PRODUCT_LOT_UNLISTED: 'Same product, lot not listed',
 };
 
 const SOURCE_LABEL = { FDA: 'FDA', FSIS: 'USDA FSIS' } as const;
+
+const MAX_SHOWN = 10;
+
+// One labelled list of values to look for, shortened when the recall lists many.
+function CheckList({ label, values }: { label: string; values: string[] }) {
+  if (values.length === 0) return null;
+  const shown = values.slice(0, MAX_SHOWN);
+  const hidden = values.length - shown.length;
+  return (
+    <>
+      <p>
+        <strong>{label}</strong>
+      </p>
+      <ul aria-label={label}>
+        {shown.map((v) => (
+          <li key={v}>{v}</li>
+        ))}
+      </ul>
+      {hidden > 0 && <p>and {hidden} more. See the recall notice for the full list.</p>}
+    </>
+  );
+}
+
+// Tells the user what to compare on their package: the recall's UPCs, lot codes and best-by dates.
+function WhatToCheck({ recall }: { recall: RecallAlert['recall'] }) {
+  const dates = recall.bestByDates.map((d) => d.slice(0, 10));
+  const hasAny = recall.upcs.length + recall.lotCodes.length + dates.length > 0;
+  return (
+    <>
+      <h4>What to check on your package</h4>
+      {hasAny ? (
+        <>
+          <CheckList label="UPCs to look for" values={recall.upcs} />
+          <CheckList label="Lot codes to look for" values={recall.lotCodes} />
+          <CheckList label="Best-by dates to look for" values={dates} />
+        </>
+      ) : (
+        <p>
+          This recall doesn't list lot codes, dates or UPCs. Compare the product name, brand and size on your
+          package with the recall notice.
+        </p>
+      )}
+    </>
+  );
+}
 
 // One alert: tier badge, recall details, and the matcher's reasons.
 function AlertCard({ alert }: { alert: RecallAlert }) {
@@ -41,6 +87,7 @@ function AlertCard({ alert }: { alert: RecallAlert }) {
             <li key={`${r.code}-${i}`}>{r.detail}</li>
           ))}
         </ul>
+        <WhatToCheck recall={recall} />
       </article>
     </li>
   );

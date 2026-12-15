@@ -11,6 +11,7 @@ const TIER_MAP: Record<Exclude<MatchTier, "none">, AlertTier> = {
   confirmed: "CONFIRMED",
   possible: "POSSIBLE",
   same_product_lot_unlisted: "SAME_PRODUCT_LOT_UNLISTED",
+  unlikely: "UNLIKELY",
 };
 
 // Higher number = stronger evidence. An increase re-notifies the user.
@@ -18,6 +19,7 @@ const SEVERITY: Record<AlertTier, number> = {
   CONFIRMED: 3,
   POSSIBLE: 2,
   SAME_PRODUCT_LOT_UNLISTED: 1,
+  UNLIKELY: 0,
 };
 
 export interface RefreshSummary {
@@ -56,6 +58,10 @@ export async function refreshAlertsForUser(
       lotCode: item.lotCode,
       expirationDate: item.expirationDate
         ? item.expirationDate.toISOString().slice(0, 10)
+        : null,
+      // Needed for the purchase-timing rule (lowered at 20+ days, hidden at 30+).
+      purchaseDate: item.purchaseDate
+        ? item.purchaseDate.toISOString().slice(0, 10)
         : null,
     };
 

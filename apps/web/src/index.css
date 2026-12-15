@@ -21,3 +21,4 @@ nav a[aria-current='page'] { font-weight: 600; text-decoration: underline; }
 .badge-CONFIRMED { background: #fde2e2; color: #8a1c1c; }
 .badge-POSSIBLE { background: #fff3cd; color: #7a5b00; }
 .badge-SAME_PRODUCT_LOT_UNLISTED { background: #e2e8f0; color: #334155; }
+.badge-UNLIKELY { background: #f1f5f9; color: #64748b; }

@@ -152,4 +152,47 @@ describe("refreshAlertsForUser", () => {
     expect(await alertsFor(userA.id)).toHaveLength(1);
     expect(await alertsFor(userB.id)).toHaveLength(0);
   });
+
+    // Bought 30+ days after the announcement: no alert for an unconfirmed match.
+  it("hides a possible match bought 30+ days after the recall", async () => {
+    const brand = uniqueBrand();
+    const user = await createUser();
+    await createItem(user.id, brand, { purchaseDate: new Date("2026-12-25") }); // 35 days after
+    await createRecall(brand);
+
+    const summary = await refreshAlertsForUser(prisma, user.id);
+
+    expect(summary.created).toBe(0);
+    expect(await alertsFor(user.id)).toHaveLength(0);
+  });
+
+  // Bought 20-29 days after: alerted at the lowest tier, with the timing explanation.
+  it("lowers a possible match bought 20-29 days after the recall", async () => {
+    const brand = uniqueBrand();
+    const user = await createUser();
+    await createItem(user.id, brand, { purchaseDate: new Date("2026-12-15") }); // 25 days after
+    await createRecall(brand);
+
+    await refreshAlertsForUser(prisma, user.id);
+
+    const [alert] = await alertsFor(user.id);
+    expect(alert.tier).toBe("UNLIKELY");
+    expect(JSON.stringify(alert.reasons)).toContain("PURCHASED_AFTER_RECALL");
+  });
+
+  // An identifier match is never hidden by timing.
+  it("keeps a confirmed match even when bought long after the recall", async () => {
+    const brand = uniqueBrand();
+    const user = await createUser();
+    await createItem(user.id, brand, {
+      lotCode: "L100",
+      purchaseDate: new Date("2026-12-25"),
+    });
+    await createRecall(brand, { lotCodes: ["L100"] });
+
+    await refreshAlertsForUser(prisma, user.id);
+
+    const [alert] = await alertsFor(user.id);
+    expect(alert.tier).toBe("CONFIRMED");
+  });
 });

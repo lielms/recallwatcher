@@ -49,6 +49,7 @@ enum AlertTier {
   CONFIRMED
   POSSIBLE
   SAME_PRODUCT_LOT_UNLISTED
+  UNLIKELY
 }
 
 model Alert {

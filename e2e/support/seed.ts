@@ -35,7 +35,7 @@ export function seedRecall(o: { brand: string; upcs?: string[]; lotCodes?: strin
 }
 
 // Creates a grocery item directly for the user with this email (creating the user if needed).
-export async function seedItem(email: string, o: { brand: string; lotCode?: string }) {
+export async function seedItem(email: string, o: { brand: string; lotCode?: string; purchaseDate?: string }) {
   const user = await db.user.upsert({ where: { email }, create: { email }, update: {} });
   return db.groceryItem.create({
     data: {
@@ -43,7 +43,7 @@ export async function seedItem(email: string, o: { brand: string; lotCode?: stri
       name: 'Creamy Peanut Butter 16 oz',
       brand: o.brand,
       store: 'Test Mart',
-      purchaseDate: new Date('2026-11-20'),
+      purchaseDate: new Date(o.purchaseDate ?? '2026-11-20'),
       quantity: 1,
       lotCode: o.lotCode ?? null,
     },
