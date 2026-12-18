@@ -64,6 +64,24 @@ function applyTiming(result: MatchResult, daysAfter: number | null): MatchResult
   };
 }
 
+// How the item's brand matched: a listed brand name, or a mention in the product description
+// (openFDA has no brand field, so the description is where brands live). Null means no match.
+function matchBrand(
+  item: MatcherItem,
+  recall: MatcherRecall,
+): "listed" | "description" | null {
+  const itemBrand = normalizeBrand(item.brand);
+  if (!itemBrand) return null;
+  if (compact(recall.brandNames.map(normalizeBrand)).includes(itemBrand)) return "listed";
+
+  const brandTokens = tokenize(item.brand ?? "");
+  const recallTokens = new Set(recall.productTokens);
+  if (brandTokens.length > 0 && brandTokens.every((t) => recallTokens.has(t))) {
+    return "description";
+  }
+  return null;
+}
+
 // Matches by UPC, brand, product overlap and lot/date, ignoring purchase timing.
 function classify(item: MatcherItem, recall: MatcherRecall): MatchResult {
   const none = (): MatchResult => ({ tier: "none", reasons: [] });
@@ -79,10 +97,9 @@ function classify(item: MatcherItem, recall: MatcherRecall): MatchResult {
     };
   }
 
-  // 2. Everything else requires the brand to match.
-  const itemBrand = normalizeBrand(item.brand);
-  const recallBrands = compact(recall.brandNames.map(normalizeBrand));
-  if (!itemBrand || !recallBrands.includes(itemBrand)) return none();
+  // 2. Everything else requires the brand to match (listed, or named in the description).
+  const brandMatch = matchBrand(item, recall);
+  if (!brandMatch) return none();
 
   // 3. ...and strong product-name overlap.
   const itemTokens = tokenize(item.name);
@@ -96,8 +113,14 @@ function classify(item: MatcherItem, recall: MatcherRecall): MatchResult {
   }
 
   const reasons: MatchReason[] = [
-    { code: "BRAND_MATCH", detail: `Brand matches "${item.brand}".` },
-    {
+        {
+      code: "BRAND_MATCH",
+      detail:
+        brandMatch === "listed"
+          ? `Brand matches "${item.brand}".`
+          : `Brand "${item.brand}" appears in the recalled product's description.`,
+    },
+        {
       code: "PRODUCT_OVERLAP",
       detail: `Product name shares: ${shared.join(", ")}.`,
     },
