@@ -5,3 +5,4 @@ dist/
 .vs/
 test-results/
 playwright-report/
+fda-*.json
